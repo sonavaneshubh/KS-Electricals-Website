@@ -10,9 +10,9 @@ const capabilities = [
 
 export function CompanyIntro() {
   return (
-    <section className="py-20 lg:py-28 bg-background">
+    <section className="py-14 sm:py-20 lg:py-28 bg-background">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 items-center">
           <div>
             <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">
               <span className="w-6 h-0.5 bg-roseGold rounded-full" /> About the Company
@@ -20,10 +20,10 @@ export function CompanyIntro() {
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-mainText mt-4 leading-tight">
               Engineering Reliable Power Solutions
             </h2>
-            <p className="text-secondaryText text-base leading-relaxed mt-6">
+            <p className="text-secondaryText text-sm sm:text-base leading-relaxed mt-4 sm:mt-6">
               KS Electrical &amp; Liaisoning Solution delivers electrical engineering, solar EPC and HT/LT liaisoning services for industrial, commercial and infrastructure requirements. We work closely with our clients from initial consultation through execution and handover.
             </p>
-            <p className="text-secondaryText text-base leading-relaxed mt-4">
+            <p className="text-secondaryText text-sm sm:text-base leading-relaxed mt-3 sm:mt-4">
               Our approach combines technical planning, careful execution and clear communication so that every project is handled with attention to safety, quality and the client&apos;s specific requirements.
             </p>
             <Link to="/about" className="btn-outline mt-8">
@@ -38,7 +38,7 @@ export function CompanyIntro() {
               role="img"
               aria-label="Industrial electrical engineering work"
             />
-            <div className="absolute -bottom-5 -left-3 sm:-left-6 bg-card border border-[rgba(184,107,54,0.28)] shadow-lg shadow-[#15273B]/10 rounded-lg p-4 sm:p-5 max-w-[235px] animate-float-slow">
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-auto sm:-bottom-5 sm:left-auto sm:-left-6 sm:right-auto bg-card/95 backdrop-blur-sm border border-[rgba(184,107,54,0.28)] shadow-lg shadow-[#15273B]/10 rounded-lg p-3.5 sm:p-5 sm:max-w-[235px] animate-float-slow">
               <p className="font-display text-xl font-bold text-roseGold">Integrated</p>
               <p className="text-xs text-secondaryText mt-1 leading-relaxed">
                 Electrical, solar and liaisoning coordination under one roof
@@ -47,9 +47,9 @@ export function CompanyIntro() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-16 lg:mt-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-10 sm:mt-16 lg:mt-20">
           {capabilities.map((item) => (
-            <div key={item.title} className="p-6 rounded-lg bg-card border border-[rgba(184,107,54,0.18)] card-hover">
+            <div key={item.title} className="p-5 sm:p-6 rounded-lg bg-card border border-[rgba(184,107,54,0.18)] card-hover">
               <span className={`w-12 h-12 rounded-lg ${item.tint} text-roseGold flex items-center justify-center mb-4`}>
                 <item.icon className="w-6 h-6" strokeWidth={1.6} />
               </span>

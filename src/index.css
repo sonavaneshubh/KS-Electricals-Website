@@ -15,7 +15,8 @@
   --color-accentTeal: #1B7A78;
   --color-accentMint: #D6E8E5;
   --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-brand: "Playfair Display", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
 }
 
 :root {

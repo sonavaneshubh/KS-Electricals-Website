@@ -39,9 +39,9 @@ export function FAQs() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section className="py-20 lg:py-28 bg-background-secondary">
+    <section className="py-14 sm:py-20 lg:py-28 bg-background-secondary">
       <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 sm:mb-12">
           <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">
             <span className="w-6 h-0.5 bg-roseGold rounded-full" /> FAQ
           </span>
@@ -58,7 +58,7 @@ export function FAQs() {
             >
               <button
                 type="button"
-                className="w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-4 text-mainText font-semibold text-sm sm:text-base hover:text-roseGold transition-colors"
+                className="w-full flex items-center justify-between gap-4 text-left px-4 sm:px-6 py-3.5 sm:py-4 text-mainText font-semibold text-sm sm:text-base hover:text-roseGold transition-colors"
                 onClick={() => setOpen(open === i ? null : i)}
                 aria-expanded={open === i}
               >
@@ -74,7 +74,7 @@ export function FAQs() {
                 )}
               >
                 <div className="overflow-hidden">
-                  <p className="px-5 sm:px-6 pb-5 text-sm text-secondaryText leading-relaxed">
+                  <p className="px-4 sm:px-6 pb-4 sm:pb-5 text-sm text-secondaryText leading-relaxed">
                     {faq.answer}
                   </p>
                 </div>

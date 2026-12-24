@@ -9,9 +9,9 @@ const steps = [
 
 export function WorkProcess() {
   return (
-    <section className="py-20 lg:py-28 bg-background">
+    <section className="py-14 sm:py-20 lg:py-28 bg-background">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-14">
           <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">
             <span className="w-6 h-0.5 bg-roseGold rounded-full" /> How We Work
           </span>
@@ -23,10 +23,10 @@ export function WorkProcess() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative">
           <div className="hidden lg:block absolute top-14 left-[12%] right-[12%] h-px bg-gradient-to-r from-roseGold/10 via-roseGold/50 to-roseGold/10" aria-hidden="true" />
           {steps.map((step, i) => (
-            <div key={step.title} className="relative flex flex-col items-center text-center p-7 rounded-lg bg-card border border-[rgba(184,107,54,0.18)] card-hover">
+            <div key={step.title} className="relative flex flex-col items-center text-center p-5 sm:p-7 rounded-lg bg-card border border-[rgba(184,107,54,0.18)] card-hover">
               <span className="absolute top-4 left-4 text-xs font-bold text-roseGold tracking-widest">
                 0{i + 1}
               </span>

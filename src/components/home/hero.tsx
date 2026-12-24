@@ -11,7 +11,7 @@ const highlights = [
 
 export function Hero() {
   return (
-    <section className="relative min-h-[640px] lg:min-h-[760px] flex items-center overflow-hidden bg-deep pt-24 lg:pt-28">
+    <section className="relative min-h-[600px] sm:min-h-[640px] lg:min-h-[760px] flex items-center overflow-hidden bg-deep pt-24 lg:pt-28 pb-16 sm:pb-20">
       <div
         className="absolute inset-0 bg-cover bg-center scale-105"
         style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=80)' }}
@@ -22,16 +22,16 @@ export function Hero() {
       <div className="absolute -top-24 right-[-8%] w-[420px] h-[420px] rounded-full bg-roseGold/20 blur-3xl animate-glow-pulse" aria-hidden="true" />
       <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-lightGold to-transparent opacity-80" aria-hidden="true" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 w-full">
         <div className="max-w-3xl text-cream">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-lightGold/40 bg-[#1C2B3A]/60 backdrop-blur-sm"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-lightGold/40 bg-[#1C2B3A]/60 backdrop-blur-sm"
           >
-            <Sparkles className="w-3.5 h-3.5 text-lightGold" />
-            <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-cream font-semibold">
+            <Sparkles className="w-3.5 h-3.5 text-lightGold shrink-0" />
+            <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-cream font-semibold leading-snug">
               Electrical Engineering · Solar EPC · HT/LT Liaisoning
             </span>
           </motion.div>
@@ -40,7 +40,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.08] tracking-tight text-cream mt-6"
+            className="font-display text-[2rem] leading-[1.14] sm:text-5xl lg:text-6xl xl:text-7xl sm:leading-[1.08] font-bold tracking-tight text-cream mt-5 sm:mt-6"
           >
             POWERING PROGRESS THROUGH{' '}
             <span className="text-lightGold">ELECTRICAL EXCELLENCE.</span>
@@ -50,7 +50,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.25 }}
-            className="mt-6 text-base sm:text-lg text-cream/80 leading-relaxed max-w-2xl"
+            className="mt-5 sm:mt-6 text-sm sm:text-lg text-cream/80 leading-relaxed max-w-2xl"
           >
             {companyConfig.description}
           </motion.p>
@@ -59,7 +59,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-9 flex flex-col sm:flex-row gap-4"
+            className="mt-7 sm:mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4"
           >
             <Link to="/contact" className="btn-primary">
               Get a Quote <ArrowRight className="w-4 h-4" />
@@ -73,11 +73,11 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-12 pt-8 border-t border-lightGold/25 flex flex-wrap gap-x-8 gap-y-4"
+            className="mt-9 sm:mt-12 pt-6 sm:pt-8 border-t border-lightGold/25 grid grid-cols-1 sm:flex sm:flex-wrap gap-3 sm:gap-x-8 sm:gap-y-4"
           >
             {highlights.map((item) => (
               <div key={item.label} className="inline-flex items-center gap-2.5 text-cream/85 text-xs sm:text-sm font-medium">
-                <span className="w-7 h-7 rounded-full bg-lightGold/15 border border-lightGold/35 text-lightGold flex items-center justify-center">
+                <span className="w-7 h-7 rounded-full bg-lightGold/15 border border-lightGold/35 text-lightGold flex items-center justify-center shrink-0">
                   <item.icon className="w-3.5 h-3.5" />
                 </span>
                 {item.label}

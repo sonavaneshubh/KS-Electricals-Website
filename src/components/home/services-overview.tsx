@@ -11,9 +11,9 @@ const images = [
 
 export function ServicesOverview() {
   return (
-    <section className="py-20 lg:py-28 bg-background-secondary">
+    <section className="py-14 sm:py-20 lg:py-28 bg-background-secondary">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">
               <span className="w-6 h-0.5 bg-roseGold rounded-full" /> What We Do
@@ -27,7 +27,7 @@ export function ServicesOverview() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {servicesData.map((service, i) => {
             const Icon = icons[i]
             return (
@@ -36,7 +36,7 @@ export function ServicesOverview() {
                 className="group rounded-lg bg-card border border-[rgba(184,107,54,0.18)] overflow-hidden card-hover flex flex-col"
               >
                 <div
-                  className="h-48 bg-cover bg-center relative overflow-hidden"
+                  className="h-40 sm:h-48 bg-cover bg-center relative overflow-hidden"
                   style={{ backgroundImage: `url(${images[i]})` }}
                   role="img"
                   aria-label={service.title}
@@ -46,8 +46,8 @@ export function ServicesOverview() {
                     <Icon className="w-5 h-5 text-roseGold" strokeWidth={1.7} />
                   </div>
                 </div>
-                <div className="p-6 flex flex-col flex-1">
-                  <h3 className="font-display text-2xl font-bold text-mainText mb-3">
+                <div className="p-5 sm:p-6 flex flex-col flex-1">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-mainText mb-2 sm:mb-3">
                     {service.title}
                   </h3>
                   <p className="text-sm text-secondaryText leading-relaxed mb-6 flex-1">
@@ -65,7 +65,7 @@ export function ServicesOverview() {
           })}
         </div>
 
-        <div className="text-center mt-10">
+        <div className="text-center mt-8 sm:mt-10">
           <Link to="/services" className="btn-outline">
             View All Services <ArrowRight className="w-4 h-4" />
           </Link>

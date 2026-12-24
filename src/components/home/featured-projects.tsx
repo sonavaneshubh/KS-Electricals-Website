@@ -6,9 +6,9 @@ export function FeaturedProjects() {
   const featured = projectsData.filter((p) => p.isFeatured).slice(0, 3)
 
   return (
-    <section className="py-20 lg:py-28 bg-background-secondary">
+    <section className="py-14 sm:py-20 lg:py-28 bg-background-secondary">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div>
             <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">
               <span className="w-6 h-0.5 bg-roseGold rounded-full" /> Portfolio
@@ -17,7 +17,7 @@ export function FeaturedProjects() {
               Featured Projects
             </h2>
           </div>
-          <Link to="/projects" className="inline-flex items-center gap-2 text-sm font-semibold text-roseGold hover:text-lightGold transition-colors">
+          <Link to="/projects" className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-sm border border-roseGold/30 bg-card text-sm font-semibold text-roseGold hover:text-lightGold sm:border-0 sm:bg-transparent sm:p-0 transition-colors">
             View All Projects <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -43,7 +43,7 @@ export function FeaturedProjects() {
             ))}
           </div>
         ) : (
-          <div className="rounded-xl bg-card border border-[rgba(184,107,54,0.22)] p-10 sm:p-14 text-center shadow-sm">
+          <div className="rounded-xl bg-card border border-[rgba(184,107,54,0.22)] p-7 sm:p-14 text-center shadow-sm">
             <div className="w-16 h-16 rounded-full bg-[#E7D8C5] border border-roseGold/30 flex items-center justify-center mx-auto mb-6">
               <FolderOpen className="w-7 h-7 text-roseGold" strokeWidth={1.5} />
             </div>

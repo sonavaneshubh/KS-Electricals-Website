@@ -8,15 +8,15 @@ const currentYear = new Date().getFullYear()
 export function Footer() {
   return (
     <footer className="bg-deep border-t border-lightGold/30 text-cream">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-14 pb-24 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           <div>
             <Link to="/" className="flex items-center gap-3 group">
-              <span className="w-11 h-11 rounded-md border border-lightGold/45 bg-deepSoft flex items-center justify-center font-display text-xl font-bold text-lightGold shadow-sm group-hover:-translate-y-0.5 transition-transform">
+              <span className="w-11 h-11 rounded-md border border-lightGold/45 bg-deepSoft flex items-center justify-center font-brand text-xl font-bold italic text-lightGold shadow-sm group-hover:-translate-y-0.5 transition-transform">
                 KS
               </span>
               <span className="leading-tight">
-                <span className="block font-display text-lg font-bold text-cream">KS Electrical</span>
+                <span className="block font-brand text-lg font-bold text-cream">KS Electrical</span>
                 <span className="block text-[10px] uppercase tracking-[0.18em] text-lightGold font-semibold">&amp; Liaisoning Solution</span>
               </span>
             </Link>

@@ -5,7 +5,7 @@ import { WhatsAppIcon } from '../../ui/whatsapp-icon'
 
 export function FinalCTA() {
   return (
-    <section className="relative py-20 lg:py-28 bg-gradient-to-br from-[#2A3D4F] via-[#1C2B3A] to-[#4A3528] overflow-hidden border-t border-lightGold/30 text-cream">
+    <section className="relative py-16 sm:py-20 lg:py-28 bg-gradient-to-br from-[#2A3D4F] via-[#1C2B3A] to-[#4A3528] overflow-hidden border-t border-lightGold/30 text-cream">
       <div className="absolute inset-0 hero-glow opacity-70" aria-hidden="true" />
       <div className="absolute -top-20 -right-16 w-72 h-72 rounded-full bg-lightGold/20 blur-3xl animate-glow-pulse" aria-hidden="true" />
       <div className="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-accentTeal/15 blur-3xl" aria-hidden="true" />
@@ -13,7 +13,7 @@ export function FinalCTA() {
         <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-lightGold font-semibold">
           <Sparkles className="w-3.5 h-3.5" /> Start a Conversation
         </span>
-        <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-cream mt-4 leading-tight">
+        <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-cream mt-4 leading-tight">
           Let&apos;s Power Your Next Project.
         </h2>
         <p className="text-cream/75 text-base sm:text-lg mt-5 max-w-2xl mx-auto leading-relaxed">

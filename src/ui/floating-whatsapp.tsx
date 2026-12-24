@@ -10,7 +10,7 @@ export function FloatingWhatsApp({ message }: { message?: string }) {
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {showMenu && (
         <div className="w-[min(19rem,calc(100vw-2.5rem))] rounded-xl overflow-hidden shadow-2xl shadow-black/25 animate-fade-up border border-[#128C7E]/30">
-          <div className="bg-[#075E54] px-4 py-3.5 flex items-center justify-between text-white">
+          <div className="bg-[#128C7E] px-4 py-3.5 flex items-center justify-between text-white">
             <div className="flex items-center gap-2.5">
               <span className="w-9 h-9 rounded-full bg-[#25D366] flex items-center justify-center">
                 <WhatsAppIcon className="w-5 h-5" />
@@ -59,9 +59,9 @@ export function FloatingWhatsApp({ message }: { message?: string }) {
         <button
           type="button"
           onClick={() => setShowMenu((v) => !v)}
-          className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-deep/80 backdrop-blur-sm border border-[#25D366]/35 text-xs font-semibold text-cream/85 shadow-md hover:bg-[#075E54] hover:text-white transition-colors"
+          className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#25D366] text-xs font-semibold text-white shadow-md hover:bg-[#128C7E] transition-colors"
         >
-          <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+          <WhatsAppIcon className="w-4 h-4 text-white" />
           Quick Options
         </button>
         <a
@@ -70,9 +70,8 @@ export function FloatingWhatsApp({ message }: { message?: string }) {
           rel="noopener noreferrer"
           aria-label="Chat with us on WhatsApp"
           title="Chat on WhatsApp"
-          className="relative w-14 h-14 rounded-full bg-[#075E54]/80 backdrop-blur-sm border border-[#25D366]/40 text-[#25D366] flex items-center justify-center shadow-[0_10px_26px_-10px_rgba(7,94,84,0.65)] opacity-90 hover:opacity-100 hover:bg-[#075E54] hover:text-white hover:-translate-y-1 transition-all duration-300"
+          className="relative w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-[0_12px_28px_-6px_rgba(37,211,102,0.65)] hover:bg-[#128C7E] hover:-translate-y-1 hover:shadow-[0_16px_34px_-6px_rgba(18,140,126,0.75)] transition-all duration-300"
         >
-          <span className="absolute inset-0 rounded-full bg-[#25D366]/15 animate-ping" aria-hidden="true" />
           <WhatsAppIcon className="relative w-8 h-8" />
         </a>
       </div>

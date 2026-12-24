@@ -8,7 +8,7 @@ const icons = [Zap, Sun, FileText]
 export function ServicesPage() {
   return (
     <>
-      <section className="relative pt-32 pb-20 page-header-warm border-b border-[rgba(184,107,54,0.24)] overflow-hidden">
+      <section className="relative pt-28 pb-20 page-header-warm border-b border-[rgba(184,107,54,0.24)] overflow-hidden">
         <div className="absolute inset-0 hero-glow" aria-hidden="true" />
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: 'Services' }]} />

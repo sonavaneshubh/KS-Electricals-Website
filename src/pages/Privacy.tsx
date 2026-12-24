@@ -9,7 +9,7 @@ export function PrivacyPage() {
 
   return (
     <>
-      <section className="relative pt-32 pb-20 page-header-warm border-b border-[rgba(184,107,54,0.24)]">
+      <section className="relative pt-28 pb-20 page-header-warm border-b border-[rgba(184,107,54,0.24)]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: 'Privacy Policy' }]} />
           <span className="text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">Legal</span>

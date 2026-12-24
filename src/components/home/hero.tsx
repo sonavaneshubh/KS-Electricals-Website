@@ -11,7 +11,7 @@ const highlights = [
 
 export function Hero() {
   return (
-    <section className="relative min-h-[600px] sm:min-h-[640px] lg:min-h-[760px] flex items-center overflow-hidden bg-deep pt-24 lg:pt-28 pb-16 sm:pb-20">
+    <section className="relative min-h-[600px] sm:min-h-[640px] lg:min-h-[760px] flex items-center overflow-hidden bg-deep pt-20 lg:pt-[88px] pb-16 sm:pb-20">
       <div
         className="absolute inset-0 bg-cover bg-center scale-105"
         style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=80)' }}

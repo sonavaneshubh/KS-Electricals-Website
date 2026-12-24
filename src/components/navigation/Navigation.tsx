@@ -67,17 +67,17 @@ export function Navigation() {
       >
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-roseGold via-lightGold to-accentTeal" aria-hidden="true" />
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3 shrink-0 group">
-            <span className="relative w-11 h-11 rounded-xl bg-gradient-to-br from-roseGold to-lightGold text-white flex items-center justify-center font-brand text-xl font-bold italic shadow-lg shadow-roseGold/25 overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-1">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+            <span className="relative w-9 h-9 lg:w-10 lg:h-10 rounded-lg bg-gradient-to-br from-roseGold to-lightGold text-white flex items-center justify-center font-brand text-lg font-bold italic shadow-lg shadow-roseGold/25 overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-1">
               <span className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-white/25 blur-md" aria-hidden="true" />
               <span className="relative">KS</span>
             </span>
             <span className="leading-none">
-              <span className="block font-brand text-xl sm:text-2xl font-bold tracking-tight text-mainText">
+              <span className="block font-brand text-lg sm:text-xl font-bold tracking-tight text-mainText">
                 <span className="text-roseGold italic">{brandFirst}</span>{brandRest.length ? ` ${brandRest.join(' ')}` : ''}
               </span>
-              <span className="mt-1 flex items-center gap-1.5 font-body text-[9px] uppercase tracking-[0.22em] text-roseGold font-bold">
+              <span className="mt-0.5 flex items-center gap-1.5 font-body text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-roseGold font-bold">
                 <span className="w-1.5 h-1.5 rounded-full bg-roseGold" />
                 &amp; Liaisoning Solution
               </span>
@@ -176,7 +176,7 @@ export function Navigation() {
 
           <button
             type="button"
-            className="lg:hidden p-2.5 rounded-xl border border-roseGold/25 bg-[#E7D8C5]/70 text-mainText hover:text-roseGold hover:bg-[#E7D8C5] transition-all duration-300"
+            className="lg:hidden p-2 rounded-lg border border-roseGold/25 bg-[#E7D8C5]/70 text-mainText hover:text-roseGold hover:bg-[#E7D8C5] transition-all duration-300"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
@@ -217,16 +217,16 @@ export function Navigation() {
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-roseGold via-lightGold to-accentTeal" aria-hidden="true" />
               <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-lightGold/15 blur-3xl pointer-events-none" aria-hidden="true" />
 
-              <div className="relative h-20 px-5 flex items-center justify-between border-b border-roseGold/20 shrink-0">
-                <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-roseGold to-lightGold text-white flex items-center justify-center font-brand text-lg font-bold italic shadow-lg shadow-roseGold/25">
+              <div className="relative h-16 px-5 flex items-center justify-between border-b border-roseGold/20 shrink-0">
+                <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5">
+                  <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-roseGold to-lightGold text-white flex items-center justify-center font-brand text-base font-bold italic shadow-lg shadow-roseGold/25">
                     KS
                   </span>
                   <span className="leading-none">
-                    <span className="block font-brand text-lg font-bold tracking-tight text-mainText">
+                    <span className="block font-brand text-base font-bold tracking-tight text-mainText">
                       <span className="text-roseGold italic">{brandFirst}</span>{brandRest.length ? ` ${brandRest.join(' ')}` : ''}
                     </span>
-                    <span className="mt-1 block font-body text-[9px] uppercase tracking-[0.2em] text-roseGold font-bold">&amp; Liaisoning Solution</span>
+                    <span className="mt-0.5 block font-body text-[8px] uppercase tracking-[0.18em] text-roseGold font-bold">&amp; Liaisoning Solution</span>
                   </span>
                 </Link>
                 <button

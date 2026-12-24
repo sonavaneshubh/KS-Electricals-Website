@@ -1,35 +1,47 @@
 export const companyConfig = {
-  name: 'KS Electrical & Liaisoning Solution',
+  name: 'KS Electrical & Liaisoning Solution Nashik',
+  legalName: 'KS Electrical & Liaisoning Solution',
   shortName: 'KS Electrical',
-  tagline: 'Powering Progress Through Electrical Excellence',
+  locationName: 'Nashik',
+  tagline: 'POWERING YOUR FUTURE',
+  taglineSub: 'Professional Electrical, Solar EPC & Liaisoning Solutions',
+  heroTagline: 'Powering Your Future – Electrical & Solar Engineering Solutions',
   description:
-    'Delivering reliable electrical engineering, solar EPC and HT/LT liaisoning solutions for industrial, commercial and infrastructure requirements.',
-  phone: '+91 98765 43210',
-  phoneRaw: '919876543210',
-  whatsapp: '919876543210',
-  email: 'contact@kselectrical.in',
-  address: 'Maharashtra, India',
-  siteUrl: 'https://www.kselectrical.in',
-  hours: 'Mon – Sat: 9:00 AM – 6:00 PM',
+    'Electrical engineering, Solar EPC and MSEDCL liaisoning coordination services in Nashik for residential, commercial and industrial requirements.',
+  phone: '8007089908',
+  phoneRaw: '918007089908',
+  whatsapp: '918007089908',
+  email: 'ksliaisoning@gmail.com',
+  address: '',
+  addressNote: 'Final office address will be published once confirmed.',
+  serviceArea: 'Nashik, Maharashtra and nearby regions',
+  mapsUrl: '',
+  companyProfilePdfUrl: '',
+  siteUrl: '',
+  hours: '',
   social: {
     linkedin: '',
     instagram: '',
     facebook: '',
   },
-  mapsUrl: '',
-  isPlaceholderContact: true,
 }
 
 export const whatsappLink = (message?: string) =>
   `https://wa.me/${companyConfig.whatsapp}${message ? `?text=${encodeURIComponent(message)}` : ''}`
 
 export const serviceWhatsappMessages = {
-  electrical:
-    'Hello KS Electrical Team, I would like to enquire about your Electrical Services for my project.',
+  'electrical-engineering':
+    'Hello KS Electrical & Liaisoning Solution Nashik, I would like to enquire about your Electrical Engineering services.',
   'solar-epc':
-    'Hello KS Electrical Team, I would like to enquire about your Solar EPC Services for my project.',
-  'ht-lt-liaisoning':
-    'Hello KS Electrical Team, I would like to enquire about HT/LT Liaisoning assistance.',
+    'Hello KS Electrical & Liaisoning Solution Nashik, I would like to enquire about your Solar EPC solutions.',
+  'electrical-drawing-approval':
+    'Hello KS Electrical & Liaisoning Solution Nashik, I would like to enquire about Electrical Drawing & Approval assistance.',
+  'msedcl-liaisoning':
+    'Hello KS Electrical & Liaisoning Solution Nashik, I would like to enquire about MSEDCL Liaisoning services.',
+  'industrial-electrical':
+    'Hello KS Electrical & Liaisoning Solution Nashik, I would like to enquire about Industrial Electrical services.',
+  quotation:
+    'Hello KS Electrical & Liaisoning Solution Nashik, I would like to request a quotation for my project.',
   general:
-    'Hello KS Electrical Team, I have a project enquiry and would like to discuss my requirements.',
+    'Hello KS Electrical & Liaisoning Solution Nashik, I have a project enquiry and would like to discuss my requirements.',
 }

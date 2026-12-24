@@ -2,7 +2,7 @@ import { MessageSquare, Compass, HardHat, CheckCircle2 } from 'lucide-react'
 
 const steps = [
   { icon: MessageSquare, title: 'Consultation', text: 'Understand your requirements, site conditions, load and project timeline.', tint: 'bg-[#E7D8C5]' },
-  { icon: Compass, title: 'Planning & Engineering', text: 'Prepare the technical design, scope, documentation and execution plan.', tint: 'bg-[#D3E5E1]' },
+  { icon: Compass, title: 'Planning & Approvals', text: 'Prepare SLD, layouts, documentation, drawing approvals and execution plan.', tint: 'bg-[#D3E5E1]' },
   { icon: HardHat, title: 'Execution & Coordination', text: 'Carry out installation and coordinate with all stakeholders safely.', tint: 'bg-[#E7D8C5]' },
   { icon: CheckCircle2, title: 'Testing & Handover', text: 'Test, inspect and document the completed work before handover.', tint: 'bg-[#D3E5E1]' },
 ]
@@ -16,7 +16,7 @@ export function WorkProcess() {
             <span className="w-6 h-0.5 bg-roseGold rounded-full" /> How We Work
           </span>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-mainText mt-4">
-            Our Work Process
+            Our Working Approach
           </h2>
           <p className="text-secondaryText text-base mt-4 leading-relaxed">
             A clear four-step workflow that keeps every project organised from first discussion to final handover.

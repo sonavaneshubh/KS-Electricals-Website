@@ -1,25 +1,34 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { ArrowRight, ChevronDown, FileText, Mail, Menu, Phone, Sun, X, Zap } from 'lucide-react'
+import { ArrowRight, ChevronDown, ClipboardList, Factory, FileText, Mail, Menu, Phone, Sun, X, Zap } from 'lucide-react'
 import { companyConfig, whatsappLink } from '../../config/company'
-import { servicesData } from '../../config/services'
+import { servicesData, type ServiceIcon } from '../../config/services'
+import { useLanguage } from '../../config/i18n'
+import { BrandLogo } from '../../ui/brand-logo'
 import { WhatsAppIcon } from '../../ui/whatsapp-icon'
 import { cn } from '../../lib/utils'
 
 const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About Us' },
-  { to: '/services', label: 'Services' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/liaisoning', label: 'Liaisoning' },
-  { to: '/contact', label: 'Contact' },
-]
+  { to: '/', label: 'nav.home' },
+  { to: '/about', label: 'nav.about' },
+  { to: '/services', label: 'nav.services' },
+  { to: '/projects', label: 'nav.projects' },
+  { to: '/gallery', label: 'nav.gallery' },
+  { to: '/contact', label: 'nav.contact' },
+] as const
 
-const serviceIcons = { zap: Zap, sun: Sun, file: FileText }
+const serviceIcons: Record<ServiceIcon, typeof Zap> = {
+  zap: Zap,
+  sun: Sun,
+  file: FileText,
+  clipboard: ClipboardList,
+  factory: Factory,
+}
 
 export function Navigation() {
   const { pathname } = useLocation()
+  const { language, setLanguage, t } = useLanguage()
   const [scrolled, setScrolled] = useState(() => window.scrollY > 24)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
@@ -50,8 +59,6 @@ export function Navigation() {
   const isActive = (to: string) =>
     to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`)
 
-  const [brandFirst, ...brandRest] = companyConfig.shortName.split(' ')
-
   return (
     <>
       <header
@@ -67,21 +74,9 @@ export function Navigation() {
       >
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-roseGold via-lightGold to-accentTeal" aria-hidden="true" />
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-            <span className="relative w-9 h-9 lg:w-10 lg:h-10 rounded-lg bg-gradient-to-br from-roseGold to-lightGold text-white flex items-center justify-center font-brand text-lg font-bold italic shadow-lg shadow-roseGold/25 overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-1">
-              <span className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-white/25 blur-md" aria-hidden="true" />
-              <span className="relative">KS</span>
-            </span>
-            <span className="leading-none">
-              <span className="block font-brand text-lg sm:text-xl font-bold tracking-tight text-mainText">
-                <span className="text-roseGold italic">{brandFirst}</span>{brandRest.length ? ` ${brandRest.join(' ')}` : ''}
-              </span>
-              <span className="mt-0.5 flex items-center gap-1.5 font-body text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-roseGold font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-roseGold" />
-                &amp; Liaisoning Solution
-              </span>
-            </span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] lg:h-20 flex items-center justify-between gap-2 sm:gap-4">
+          <Link to="/" aria-label={companyConfig.name} className="shrink-0">
+            <BrandLogo imageClassName="h-14 sm:h-16 lg:h-[72px]" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
@@ -96,14 +91,14 @@ export function Navigation() {
                   <Link
                     to="/services"
                     className={cn(
-                      'group relative inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-300',
+                      'group relative inline-flex items-center gap-1.5 px-2 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold rounded-lg transition-colors duration-300',
                       isActive('/services') ? 'text-roseGold' : 'text-secondaryText hover:text-mainText'
                     )}
                     aria-expanded={servicesOpen}
                   >
-                    Services
+                    {t(link.label)}
                     <ChevronDown className={cn('w-3.5 h-3.5 transition-transform duration-300', servicesOpen && 'rotate-180 text-roseGold')} />
-                    <span className={cn('absolute bottom-0.5 left-4 right-4 h-[2px] rounded-full bg-roseGold origin-left transition-transform duration-300', isActive('/services') || servicesOpen ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100')} />
+                    <span className={cn('absolute bottom-0.5 left-2 xl:left-3 right-2 xl:right-3 h-[2px] rounded-full bg-roseGold origin-left transition-transform duration-300', isActive('/services') || servicesOpen ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100')} />
                   </Link>
                   <AnimatePresence>
                     {servicesOpen && (
@@ -116,7 +111,7 @@ export function Navigation() {
                       >
                         <div className="rounded-xl bg-card border border-roseGold/25 shadow-2xl shadow-[#1C2B3A]/15 p-2.5 overflow-hidden">
                           <div className="px-3 pt-1.5 pb-2 flex items-center justify-between">
-                            <span className="text-[10px] uppercase tracking-[0.2em] text-roseGold font-bold">What We Do</span>
+                            <span className="text-[10px] uppercase tracking-[0.2em] text-roseGold font-bold">{t('nav.whatWeDo')}</span>
                             <span className="h-px flex-1 ml-3 bg-roseGold/20" />
                           </div>
                           {servicesData.map((service) => {
@@ -132,7 +127,7 @@ export function Navigation() {
                                 </span>
                                 <span className="min-w-0">
                                   <span className="block text-sm font-semibold text-mainText group-hover/item:text-roseGold transition-colors">
-                                    {service.title}
+                                    {service.code}. {service.title}
                                   </span>
                                   <span className="block text-[11px] text-secondaryText leading-snug mt-0.5 line-clamp-2">
                                     {service.shortDescription}
@@ -145,7 +140,7 @@ export function Navigation() {
                             to="/services"
                             className="mt-1 flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#E9E4DC] border border-roseGold/15 text-xs font-semibold text-roseGold hover:bg-roseGold hover:text-white transition-colors duration-200"
                           >
-                            View All Services <ArrowRight className="w-3.5 h-3.5" />
+                            {t('nav.viewAllServices')} <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
                       </motion.div>
@@ -157,32 +152,51 @@ export function Navigation() {
                   key={link.to}
                   to={link.to}
                   className={cn(
-                    'group relative px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-300',
-                    isActive(link.to) ? 'text-roseGold' : 'text-secondaryText hover:text-mainText'
-                  )}
-                >
-                  {link.label}
-                  <span className={cn('absolute bottom-0.5 left-4 right-4 h-[2px] rounded-full bg-roseGold origin-left transition-transform duration-300', isActive(link.to) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100')} />
+                      'group relative px-2 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold rounded-lg transition-colors duration-300',
+                      isActive(link.to) ? 'text-roseGold' : 'text-secondaryText hover:text-mainText'
+                    )}
+                  >
+                    {t(link.label)}
+                    <span className={cn('absolute bottom-0.5 left-2 xl:left-3 right-2 xl:right-3 h-[2px] rounded-full bg-roseGold origin-left transition-transform duration-300', isActive(link.to) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100')} />
                 </Link>
               )
             )}
           </nav>
 
-          <div className="hidden lg:flex items-center shrink-0">
-            <Link to="/contact" className="btn-primary btn-sm group rounded-full px-6 shadow-lg shadow-roseGold/25">
-              Get a Quote <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setLanguage(language === 'en' ? 'mr' : 'en')}
+              className="px-2.5 py-1.5 rounded-full border border-roseGold/30 text-[11px] font-bold text-roseGold hover:bg-[#E7D8C5] transition-colors"
+              aria-label="Switch language between English and Marathi"
+              title="English / मराठी"
+            >
+              {language === 'en' ? 'मराठी' : 'English'}
+            </button>
+            <Link to="/contact" className="btn-primary btn-sm group rounded-full px-4 xl:px-6 shadow-lg shadow-roseGold/25">
+              {t('common.getAQuote')} <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <button
-            type="button"
-            className="lg:hidden p-2 rounded-lg border border-roseGold/25 bg-[#E7D8C5]/70 text-mainText hover:text-roseGold hover:bg-[#E7D8C5] transition-all duration-300"
+          <div className="lg:hidden flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a
+              href={`tel:${companyConfig.phoneRaw}`}
+              aria-label={`Call ${companyConfig.phone}`}
+              title={`Call ${companyConfig.phone}`}
+              className="p-2 rounded-lg border border-roseGold/25 bg-[#E7D8C5]/70 text-roseGold hover:text-white hover:bg-roseGold transition-all duration-300"
+            >
+              <Phone className="w-5 h-5" />
+            </a>
+            <button
+              type="button"
+              className="p-2 rounded-lg border border-roseGold/25 bg-[#E7D8C5]/70 text-mainText hover:text-roseGold hover:bg-[#E7D8C5] transition-all duration-300"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         <motion.div
@@ -217,17 +231,9 @@ export function Navigation() {
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-roseGold via-lightGold to-accentTeal" aria-hidden="true" />
               <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-lightGold/15 blur-3xl pointer-events-none" aria-hidden="true" />
 
-              <div className="relative h-16 px-5 flex items-center justify-between border-b border-roseGold/20 shrink-0">
-                <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5">
-                  <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-roseGold to-lightGold text-white flex items-center justify-center font-brand text-base font-bold italic shadow-lg shadow-roseGold/25">
-                    KS
-                  </span>
-                  <span className="leading-none">
-                    <span className="block font-brand text-base font-bold tracking-tight text-mainText">
-                      <span className="text-roseGold italic">{brandFirst}</span>{brandRest.length ? ` ${brandRest.join(' ')}` : ''}
-                    </span>
-                    <span className="mt-0.5 block font-body text-[8px] uppercase tracking-[0.18em] text-roseGold font-bold">&amp; Liaisoning Solution</span>
-                  </span>
+              <div className="relative h-20 px-5 flex items-center justify-between border-b border-[rgba(184,107,54,0.2)] shrink-0">
+                <Link to="/" onClick={() => setMobileOpen(false)} aria-label={companyConfig.name}>
+                  <BrandLogo imageClassName="h-14" />
                 </Link>
                 <button
                   type="button"
@@ -240,7 +246,22 @@ export function Navigation() {
               </div>
 
               <nav className="relative flex-1 overflow-y-auto px-5 py-6 flex flex-col gap-1">
-                <span className="px-3 mb-2 text-[10px] uppercase tracking-[0.22em] text-roseGold font-bold">Navigation</span>
+                <div className="flex items-center justify-between gap-2 px-3 mb-4">
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-roseGold font-bold">{t('nav.navigation')}</span>
+                  <div className="inline-flex rounded-sm bg-background-secondary border border-[rgba(184,107,54,0.2)] p-0.5">
+                    {(['en', 'mr'] as const).map((lang) => (
+                      <button
+                        key={lang}
+                        type="button"
+                        onClick={() => setLanguage(lang)}
+                        className={`px-2.5 py-1 rounded-sm text-[11px] font-bold transition-colors ${language === lang ? 'bg-roseGold text-white' : 'text-secondaryText hover:text-roseGold'}`}
+                        aria-pressed={language === lang}
+                      >
+                        {lang === 'en' ? 'English' : 'मराठी'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 {navLinks.map((link) =>
                   link.to === '/services' ? (
                     <div key={link.to}>
@@ -253,7 +274,7 @@ export function Navigation() {
                             isActive(link.to) ? 'text-roseGold bg-roseGold/10' : 'text-mainText hover:text-roseGold hover:bg-background-secondary'
                           )}
                         >
-                          Services
+                          {t(link.label)}
                         </Link>
                         <button
                           type="button"
@@ -286,7 +307,7 @@ export function Navigation() {
                                     className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm text-secondaryText hover:text-roseGold hover:bg-background-secondary transition-colors"
                                   >
                                     <Icon className="w-4 h-4 text-roseGold shrink-0" />
-                                    {service.title}
+                                    {service.code}. {service.title}
                                   </Link>
                                 )
                               })}
@@ -295,7 +316,7 @@ export function Navigation() {
                                 onClick={() => setMobileOpen(false)}
                                 className="px-3 py-2 text-xs font-semibold text-roseGold hover:text-lightGold transition-colors"
                               >
-                                View All Services →
+                                {t('nav.viewAllServices')} →
                               </Link>
                             </div>
                           </motion.div>
@@ -312,13 +333,13 @@ export function Navigation() {
                         isActive(link.to) ? 'text-roseGold bg-roseGold/10' : 'text-mainText hover:text-roseGold hover:bg-background-secondary'
                       )}
                     >
-                      {link.label}
+                      {t(link.label)}
                     </Link>
                   )
                 )}
 
                 <div className="mt-5 pt-5 border-t border-roseGold/20 flex flex-col gap-4">
-                  <span className="px-3 text-[10px] uppercase tracking-[0.22em] text-roseGold font-bold">Contact</span>
+                  <span className="px-3 text-[10px] uppercase tracking-[0.22em] text-roseGold font-bold">{t('footer.contact')}</span>
                   <div className="flex flex-col gap-3 px-3 text-sm text-secondaryText">
                     <a href={`tel:${companyConfig.phoneRaw}`} className="inline-flex items-center gap-2 hover:text-roseGold transition-colors">
                       <Phone className="w-4 h-4 text-roseGold" /> {companyConfig.phone}
@@ -331,7 +352,7 @@ export function Navigation() {
                     </a>
                   </div>
                   <Link to="/contact" onClick={() => setMobileOpen(false)} className="btn-primary btn-block group rounded-full">
-                    Get a Quote <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    {t('common.getAQuote')} <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
               </nav>

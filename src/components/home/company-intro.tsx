@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Zap, Sun, ClipboardList, Wrench } from 'lucide-react'
-
+import { ArrowRight, Zap, Sun, ClipboardList, Factory } from 'lucide-react'
+import { companyConfig } from '../../config/company'
 const capabilities = [
-  { icon: Zap, title: 'Electrical Expertise', text: 'HT/LT works, industrial & commercial installations, panels and cable termination.', tint: 'bg-[#E7D8C5]' },
-  { icon: Sun, title: 'Solar EPC Solutions', text: 'Design, engineering, procurement, installation, commissioning and O&M.', tint: 'bg-[#D3E5E1]' },
-  { icon: ClipboardList, title: 'Liaisoning Assistance', text: 'MSEDCL coordination, documentation and inspection support.', tint: 'bg-[#E7D8C5]' },
-  { icon: Wrench, title: 'Reliable Support', text: 'Maintenance, load-related assistance and project coordination.', tint: 'bg-[#D3E5E1]' },
+  { icon: Zap, title: 'Electrical Expertise', text: 'HT/LT works, electrical installation, maintenance, panels, testing & commissioning.', tint: 'bg-[#E7D8C5]' },
+  { icon: Sun, title: 'Solar EPC Solutions', text: 'Residential, commercial & industrial rooftop solar, on-grid systems and net metering.', tint: 'bg-[#D3E5E1]' },
+  { icon: ClipboardList, title: 'Drawing & Liaisoning', text: 'SLD, layout, CEI drawing approval and MSEDCL new connection / net metering coordination.', tint: 'bg-[#E7D8C5]' },
+  { icon: Factory, title: 'Industrial Services', text: 'HT consumer work, transformer-related work, substation and industrial electrical projects.', tint: 'bg-[#D3E5E1]' },
 ]
 
 export function CompanyIntro() {
@@ -21,7 +21,7 @@ export function CompanyIntro() {
               Engineering Reliable Power Solutions
             </h2>
             <p className="text-secondaryText text-sm sm:text-base leading-relaxed mt-4 sm:mt-6">
-              KS Electrical &amp; Liaisoning Solution delivers electrical engineering, solar EPC and HT/LT liaisoning services for industrial, commercial and infrastructure requirements. We work closely with our clients from initial consultation through execution and handover.
+              {companyConfig.name} delivers electrical engineering, solar EPC, electrical drawing &amp; approval, MSEDCL liaisoning and industrial electrical services in {companyConfig.serviceArea}. We work closely with our clients from initial consultation through execution and handover.
             </p>
             <p className="text-secondaryText text-sm sm:text-base leading-relaxed mt-3 sm:mt-4">
               Our approach combines technical planning, careful execution and clear communication so that every project is handled with attention to safety, quality and the client&apos;s specific requirements.

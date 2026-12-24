@@ -36,9 +36,12 @@ export function FloatingWhatsApp({ message }: { message?: string }) {
             <div className="flex flex-col gap-2">
               {[
                 { label: 'General Enquiry', msg: serviceWhatsappMessages.general },
-                { label: 'Electrical Services', msg: serviceWhatsappMessages.electrical },
-                { label: 'Solar EPC', msg: serviceWhatsappMessages['solar-epc'] },
-                { label: 'HT/LT Liaisoning', msg: serviceWhatsappMessages['ht-lt-liaisoning'] },
+                { label: 'A. Electrical Engineering', msg: serviceWhatsappMessages['electrical-engineering'] },
+                { label: 'B. Solar EPC Solutions', msg: serviceWhatsappMessages['solar-epc'] },
+                { label: 'C. Drawing & Approval', msg: serviceWhatsappMessages['electrical-drawing-approval'] },
+                { label: 'D. MSEDCL Liaisoning', msg: serviceWhatsappMessages['msedcl-liaisoning'] },
+                { label: 'E. Industrial Electrical', msg: serviceWhatsappMessages['industrial-electrical'] },
+                { label: 'Request a Quotation', msg: serviceWhatsappMessages.quotation },
               ].map((item) => (
                 <a
                   key={item.label}

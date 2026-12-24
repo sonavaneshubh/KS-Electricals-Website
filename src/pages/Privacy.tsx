@@ -15,7 +15,7 @@ export function PrivacyPage() {
           <span className="text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">Legal</span>
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-mainText mt-4">Privacy Policy</h1>
           <p className="text-secondaryText mt-5 max-w-2xl leading-relaxed">
-            This draft explains the intended handling of information submitted through the enquiry form. Review and finalize with legal counsel before publication.
+            How {companyConfig.name} handles information you choose to share when contacting us through this website.
           </p>
         </div>
       </section>
@@ -23,12 +23,12 @@ export function PrivacyPage() {
       <section className="py-20 bg-background">
         <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10 text-sm text-secondaryText leading-relaxed">
           <p className="p-4 rounded-sm bg-roseGold/10 border border-roseGold/40 text-lightGold">
-            Draft notice: online enquiry storage and delivery are not yet enabled. This policy will be updated to match the finalized backend, retention periods and contact details before launch.
+            The enquiry form prepares a WhatsApp message or email on your device; this website does not store your enquiry or attachments. Please do not share PAN, Aadhaar, bank details, meter numbers or signatures unless specifically requested and safely redacted.
           </p>
 
           <div>
             <h2 className="font-display text-2xl font-semibold text-mainText mb-3">Information We Collect</h2>
-            <p>When you contact us directly or submit an enquiry once online submission is enabled, we may collect your name, mobile number, email address, company name, project location, service interest, project requirements and any document you choose to attach.</p>
+            <p>When you contact us by phone, WhatsApp, email or through the enquiry form, we may receive your name, mobile number, email address, company name, project location, service interest, project requirements and any document you choose to share.</p>
           </div>
 
           <div>
@@ -38,7 +38,7 @@ export function PrivacyPage() {
 
           <div>
             <h2 className="font-display text-2xl font-semibold text-mainText mb-3">Storage and Security</h2>
-            <p>Once backend integration is configured, enquiry records and attachments will be stored with appropriate access controls and restricted to authorized personnel. Passing an email notification is not required for an enquiry to be saved.</p>
+            <p>Messages and documents sent through WhatsApp or email are handled by those platforms and by our team with restricted access. We request only information necessary to discuss your project and advise redaction of sensitive identifiers.</p>
           </div>
 
           <div>

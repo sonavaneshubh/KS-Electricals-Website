@@ -3,20 +3,25 @@ import { ArrowRight, Phone } from 'lucide-react'
 import { Breadcrumb } from '../components/common/Breadcrumb'
 import { companyConfig, whatsappLink } from '../config/company'
 import { WhatsAppIcon } from '../ui/whatsapp-icon'
+import { BrandLogo } from '../ui/brand-logo'
+import { usePageMeta } from '../lib/seo'
 
 export function AboutPage() {
+  usePageMeta(`About Us | ${companyConfig.name}`, `Learn about ${companyConfig.name} in Nashik – electrical engineering, Solar EPC, drawing approval, MSEDCL liaisoning and industrial electrical services.`)
+
   return (
     <>
       <section className="relative pt-28 pb-20 page-header-warm border-b border-[rgba(184,107,54,0.24)] overflow-hidden">
         <div className="absolute inset-0 hero-glow" aria-hidden="true" />
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: 'About Us' }]} />
+          <div className="mb-4"><BrandLogo imageClassName="h-20" /></div>
           <span className="text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">The Company</span>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-mainText mt-4 max-w-3xl leading-tight">
-            About KS Electrical &amp; Liaisoning Solution
+            About {companyConfig.name}
           </h1>
           <p className="text-secondaryText text-base sm:text-lg mt-5 max-w-2xl leading-relaxed">
-            Electrical engineering, solar EPC and HT/LT liaisoning coordination delivered with technical discipline and a customer-first approach.
+            {companyConfig.tagline} — {companyConfig.taglineSub}. Serving {companyConfig.serviceArea} with technical discipline and a customer-first approach.
           </p>
         </div>
       </section>
@@ -31,13 +36,13 @@ export function AboutPage() {
               </h2>
               <div className="w-14 h-0.5 bg-roseGold my-6" />
               <p className="text-secondaryText leading-relaxed mb-5">
-                KS Electrical &amp; Liaisoning Solution provides electrical engineering, solar EPC and HT/LT liaisoning services for industrial, commercial and infrastructure requirements. We support clients across the project lifecycle — from requirement discussion and technical planning to execution, testing and handover.
+                {companyConfig.name} provides five service categories: Electrical Engineering, Solar EPC Solutions, Electrical Drawing &amp; Approval, MSEDCL Liaisoning Services, and Industrial Electrical Services for industrial, commercial and infrastructure requirements. We support clients across the project lifecycle — from requirement discussion and technical planning to execution, testing and handover.
               </p>
               <p className="text-secondaryText leading-relaxed mb-5">
-                Our work covers HT/LT electrical installations, panel and transformer-related works, cable laying and termination, solar system design and commissioning, and coordination of electricity connection processes with the relevant authority.
+                Our work covers HT/LT electrical installations, panel and transformer-related works, cable laying and termination, solar system design and commissioning, SLD &amp; CEI drawing documentation, and process coordination with the relevant authority. Liaisoning is strictly documentation and coordination support; approvals are granted by the concerned authority.
               </p>
               <p className="text-sm text-roseGold/90 leading-relaxed border-l-2 border-roseGold pl-4">
-                Company profile details such as establishment history, certifications and team strength will be published here once confirmed and supplied by the client.
+                Proprietor name/designation, establishment details, infrastructure, office address and verified certificates will be published here once confirmed and supplied by the client.
               </p>
             </div>
             <div
@@ -104,12 +109,12 @@ export function AboutPage() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              'HT/LT electrical works and installations',
-              'Electrical panel and transformer-related works',
-              'Cable laying, termination and load-related assistance',
-              'Solar feasibility, design and system engineering',
-              'Solar installation, grid connection and commissioning',
-              'MSEDCL documentation and inspection coordination',
+              'HT / LT Electrical Work, Installation, Maintenance & Panels',
+              'Electrical Testing & Commissioning',
+              'Residential, Commercial & Industrial Solar EPC and Net Metering',
+              'SLD, Electrical Layout & CEI Drawing Approval Documentation',
+              'MSEDCL New Connection, Meter Testing & Load Extension Coordination',
+              'HT Consumer, Transformer, Substation & Industrial Electrical Projects',
             ].map((cap) => (
               <div key={cap} className="flex items-start gap-3 p-5 rounded-sm bg-card border border-[rgba(184,107,54,0.18)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-roseGold mt-2 shrink-0" />

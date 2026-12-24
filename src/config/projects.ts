@@ -9,17 +9,19 @@ export interface ProjectData {
   completionYear?: string
   coverImage?: string
   images?: string[]
+  beforeAfter?: { before: string; after: string; caption?: string }[]
   isFeatured?: boolean
 }
 
 export const projectsData: ProjectData[] = []
 
 export const projectCategories = [
-  'Electrical Projects',
-  'Solar EPC Projects',
-  'HT/LT Projects',
-  'Industrial Projects',
-  'Commercial Projects',
+  'Residential Solar Projects',
+  'Commercial Solar Projects',
+  'Industrial Solar Projects',
+  'HT / LT Projects',
+  'Electrical Installation Projects',
+  'MSEDCL Liaisoning Projects',
 ]
 
 export const getProjectBySlug = (slug: string) => projectsData.find((p) => p.slug === slug)

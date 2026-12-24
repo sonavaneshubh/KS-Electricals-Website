@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { AlertCircle, CheckCircle2, Mail, MapPin, Phone, Send, Clock } from 'lucide-react'
@@ -30,8 +31,10 @@ const inputClass =
 const labelClass = 'block text-sm font-medium text-mainText mb-2'
 
 export function ContactPage() {
-  usePageMeta('Contact Us', 'Contact KS Electrical & Liaisoning Solution for electrical, solar EPC and HT/LT liaisoning enquiries.')
+  usePageMeta(`Contact Us | ${companyConfig.name}`, `Contact ${companyConfig.name} on ${companyConfig.phone} or ${companyConfig.email} for electrical, solar EPC, drawing approval, MSEDCL liaisoning and industrial electrical enquiries in Nashik.`)
 
+  const [searchParams] = useSearchParams()
+  const [activeTab, setActiveTab] = useState<'enquiry' | 'quotation'>(searchParams.get('mode') === 'quotation' ? 'quotation' : 'enquiry')
   const [status, setStatus] = useState<'idle' | 'validated' | 'error'>('idle')
   const [statusMessage, setStatusMessage] = useState('')
 
@@ -58,10 +61,29 @@ export function ContactPage() {
       return
     }
 
+    const service = servicesData.find((s) => s.slug === data.serviceRequired)
+    const lines = [
+      `*${activeTab === 'quotation' ? 'Quotation Request' : 'Enquiry'} – ${companyConfig.name}*`,
+      `Name: ${data.fullName}`,
+      `Mobile: ${data.mobileNumber}`,
+      data.email ? `Email: ${data.email}` : '',
+      data.companyName ? `Company: ${data.companyName}` : '',
+      `Service: ${service ? `${service.code}. ${service.title}` : data.serviceRequired}`,
+      `Location: ${data.projectLocation}`,
+      data.projectType ? `Project Type: ${data.projectType}` : '',
+      data.requiredCapacity ? `Load / Capacity: ${data.requiredCapacity}` : '',
+      data.preferredContact ? `Preferred Contact: ${data.preferredContact}` : '',
+      `Requirement: ${data.projectRequirement}`,
+      data.additionalMessage ? `Additional: ${data.additionalMessage}` : '',
+      attachment ? `Attachment note: ${attachment.name} (please share separately on WhatsApp/email)` : '',
+    ].filter(Boolean)
+
+    const message = lines.join('\n')
+    const url = whatsappLink(message)
+    window.open(url, '_blank', 'noopener,noreferrer')
+
     setStatus('validated')
-    setStatusMessage(
-      'Your enquiry details passed validation. Online delivery and storage are not connected yet; please call, email or WhatsApp us directly until backend integration is enabled.'
-    )
+    setStatusMessage(`Your ${activeTab === 'quotation' ? 'quotation request' : 'enquiry'} is ready in WhatsApp. Please press Send there, or email the same details to ${companyConfig.email}. Do not share PAN, Aadhaar, or meter numbers.`)
     reset()
   }
 
@@ -76,7 +98,7 @@ export function ContactPage() {
             Contact Us
           </h1>
           <p className="text-secondaryText text-base sm:text-lg mt-5 max-w-2xl leading-relaxed">
-            Share your electrical, solar EPC or HT/LT liaisoning requirement with our team.
+            Share your electrical, solar EPC, drawing approval, MSEDCL liaisoning or industrial electrical requirement with our team.
           </p>
         </div>
       </section>
@@ -84,17 +106,23 @@ export function ContactPage() {
       <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2">
-            {companyConfig.isPlaceholderContact && (
-              <div className="mb-6 rounded-sm bg-roseGold/10 border border-roseGold/40 p-4 flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 text-roseGold shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm text-lightGold leading-relaxed">
-                  Contact details shown on this site are editable placeholders. Replace them in <code className="text-mainText">src/config/company.ts</code> with verified company details before launch.
-                </p>
-              </div>
-            )}
+            <div className="mb-6 inline-flex rounded-sm bg-background-secondary border border-[rgba(184,107,54,0.2)] p-1">
+              {(['enquiry', 'quotation'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-4 py-2 text-sm font-semibold rounded-sm transition-colors ${activeTab === tab ? 'bg-roseGold text-white' : 'text-secondaryText hover:text-roseGold'}`}
+                >
+                  {tab === 'enquiry' ? 'General Enquiry' : 'Quotation Request'}
+                </button>
+              ))}
+            </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-mainText mb-2">Send an Enquiry</h2>
-            <p className="text-sm text-secondaryText mb-8">Fields marked * are required.</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-mainText mb-2">
+              {activeTab === 'quotation' ? 'Request a Quotation' : 'Send an Enquiry'}
+            </h2>
+            <p className="text-sm text-secondaryText mb-8">Fields marked * are required. Submitting opens a prefilled WhatsApp message or email.</p>
 
             {status === 'validated' && (
               <div className="mb-6 rounded-sm bg-emerald-500/10 border border-emerald-400/30 p-4 flex items-start gap-3">
@@ -141,7 +169,7 @@ export function ContactPage() {
                   <select id="serviceRequired" {...register('serviceRequired')} className={inputClass}>
                     <option value="" disabled>Select a service</option>
                     {servicesData.map((service) => (
-                      <option key={service.slug} value={service.slug}>{service.title}</option>
+                      <option key={service.slug} value={service.slug}>{service.code}. {service.title}</option>
                     ))}
                   </select>
                   {errors.serviceRequired && <p className="text-xs text-red-400 mt-1.5">{errors.serviceRequired.message}</p>}
@@ -213,15 +241,18 @@ export function ContactPage() {
                   {...register('fileAttachment')}
                   className="w-full rounded-sm bg-card border border-[rgba(184,107,54,0.25)] px-3.5 py-2.5 text-sm text-secondaryText file:mr-3 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:bg-roseGold/15 file:text-roseGold hover:file:bg-roseGold/25 transition-colors"
                 />
-                <p className="text-xs text-secondaryText mt-1.5">PDF, JPG, PNG or DOCX, up to 5MB. Upload will be enabled once backend storage is configured.</p>
+                <p className="text-xs text-secondaryText mt-1.5">PDF, JPG, PNG or DOCX, up to 5MB. Attachments are not stored on this site; please share files directly by WhatsApp or email. Redact sensitive numbers before sharing.</p>
               </div>
 
               <button
                 type="submit"
                 className="btn-primary"
               >
-                <Send className="w-4 h-4" /> Validate Enquiry
+                <Send className="w-4 h-4" /> {activeTab === 'quotation' ? 'Send Quotation Request' : 'Send Enquiry'}
               </button>
+              <p className="text-xs text-secondaryText">
+                Prefer email? <a className="text-roseGold hover:text-lightGold underline" href={`mailto:${companyConfig.email}?subject=${encodeURIComponent(`${activeTab === 'quotation' ? 'Quotation Request' : 'Enquiry'} – ${companyConfig.name}`)}`}>{companyConfig.email}</a>. Do not share PAN, Aadhaar, or meter numbers.
+              </p>
             </form>
           </div>
 
@@ -253,20 +284,23 @@ export function ContactPage() {
                 <li className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-roseGold shrink-0 mt-0.5" />
                   <div>
-                    <span className="block text-xs uppercase tracking-wider text-roseGold/80">Office Address</span>
-                    <span className="text-mainText block mt-0.5">{companyConfig.address}</span>
+                    <span className="block text-xs uppercase tracking-wider text-roseGold/80">Service Area</span>
+                    <span className="text-mainText block mt-0.5">{companyConfig.serviceArea}</span>
+                    {companyConfig.address && <span className="text-mainText block mt-1">{companyConfig.address}</span>}
                     {companyConfig.mapsUrl && (
                       <a href={companyConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-roseGold hover:text-lightGold transition-colors text-xs mt-1 inline-block">View on map →</a>
                     )}
                   </div>
                 </li>
-                <li className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-roseGold shrink-0 mt-0.5" />
-                  <div>
-                    <span className="block text-xs uppercase tracking-wider text-roseGold/80">Business Hours</span>
-                    <span className="text-mainText block mt-0.5">{companyConfig.hours}</span>
-                  </div>
-                </li>
+                {companyConfig.hours && (
+                  <li className="flex items-start gap-3">
+                    <Clock className="w-4 h-4 text-roseGold shrink-0 mt-0.5" />
+                    <div>
+                      <span className="block text-xs uppercase tracking-wider text-roseGold/80">Business Hours</span>
+                      <span className="text-mainText block mt-0.5">{companyConfig.hours}</span>
+                    </div>
+                  </li>
+                )}
               </ul>
             </div>
 
@@ -275,9 +309,12 @@ export function ContactPage() {
               <p className="text-sm text-secondaryText leading-relaxed mb-4">Choose a topic to open a prefilled WhatsApp message.</p>
               <div className="flex flex-col gap-2">
                 {Object.entries({
-                  'Electrical Services': 'electrical',
-                  'Solar EPC': 'solar-epc',
-                  'HT/LT Liaisoning': 'ht-lt-liaisoning',
+                  'A. Electrical Engineering': 'electrical-engineering',
+                  'B. Solar EPC Solutions': 'solar-epc',
+                  'C. Electrical Drawing & Approval': 'electrical-drawing-approval',
+                  'D. MSEDCL Liaisoning Services': 'msedcl-liaisoning',
+                  'E. Industrial Electrical Services': 'industrial-electrical',
+                  'Request a Quotation': 'quotation',
                   'General Enquiry': 'general',
                 }).map(([label, key]) => (
                   <a

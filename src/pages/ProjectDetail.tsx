@@ -4,11 +4,14 @@ import { ArrowRight, Calendar, Check, Gauge, MapPin, X } from 'lucide-react'
 import { Breadcrumb } from '../components/common/Breadcrumb'
 import { getProjectBySlug, projectsData } from '../config/projects'
 import { NotFoundPage } from './NotFound'
+import { usePageMeta } from '../lib/seo'
 
 export function ProjectDetailPage() {
   const { slug } = useParams()
   const project = getProjectBySlug(slug ?? '')
   const [lightbox, setLightbox] = useState<string | null>(null)
+
+  usePageMeta(project ? `${project.title} | KS Electrical Nashik` : 'Project | KS Electrical Nashik', project?.description ?? '')
 
   useEffect(() => {
     if (!lightbox) return
@@ -25,7 +28,7 @@ export function ProjectDetailPage() {
     <>
       <section className="relative pt-28 pb-16 page-header-warm border-b border-[rgba(184,107,54,0.24)]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <Breadcrumb items={[{ label: 'Projects', to: '/projects' }, { label: project.title }]} />
+          <Breadcrumb items={[{ label: 'Our Projects', to: '/projects' }, { label: project.title }]} />
           <span className="text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">{project.category}</span>
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-mainText mt-4">{project.title}</h1>
           <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5 text-sm text-secondaryText">
@@ -82,6 +85,28 @@ export function ProjectDetailPage() {
                 </div>
               </div>
             )}
+            {project.beforeAfter && project.beforeAfter.length > 0 && (
+              <div>
+                <h2 className="font-display text-3xl font-semibold text-mainText mb-5">Before &amp; After</h2>
+                <div className="space-y-5">
+                  {project.beforeAfter.map((pair, i) => (
+                    <div key={i} className="p-4 rounded-sm bg-card border border-[rgba(184,107,54,0.18)]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <span className="text-[10px] uppercase tracking-[0.2em] text-secondaryText font-semibold">Before</span>
+                          <button type="button" onClick={() => setLightbox(pair.before)} className="mt-2 block w-full aspect-[4/3] bg-cover bg-center rounded-sm border border-[rgba(184,107,54,0.2)]" style={{ backgroundImage: `url(${pair.before})` }} aria-label="Open before image" />
+                        </div>
+                        <div>
+                          <span className="text-[10px] uppercase tracking-[0.2em] text-roseGold font-semibold">After</span>
+                          <button type="button" onClick={() => setLightbox(pair.after)} className="mt-2 block w-full aspect-[4/3] bg-cover bg-center rounded-sm border border-[rgba(184,107,54,0.2)]" style={{ backgroundImage: `url(${pair.after})` }} aria-label="Open after image" />
+                        </div>
+                      </div>
+                      {pair.caption && <p className="text-sm text-secondaryText mt-3">{pair.caption}</p>}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <aside className="space-y-6">
@@ -119,7 +144,7 @@ export function ProjectDetailPage() {
           aria-modal="true"
           aria-label="Image lightbox"
         >
-          <button type="button" className="absolute top-5 right-5 text-mainText hover:text-roseGold" onClick={() => setLightbox(null)} aria-label="Close image">
+          <button type="button" className="absolute top-5 right-5 text-cream hover:text-roseGold" onClick={() => setLightbox(null)} aria-label="Close image">
             <X className="w-7 h-7" />
           </button>
           <img src={lightbox} alt="Project gallery image" className="max-w-full max-h-[85vh] object-contain rounded-sm" />

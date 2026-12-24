@@ -7,11 +7,14 @@ import { whatsappLink } from '../config/company'
 import { WhatsAppIcon } from '../ui/whatsapp-icon'
 import { cn } from '../lib/utils'
 import { NotFoundPage } from './NotFound'
+import { usePageMeta } from '../lib/seo'
 
 export function ServiceDetailPage() {
   const { slug } = useParams()
   const service = getServiceBySlug(slug ?? '')
   const [openFaq, setOpenFaq] = useState<number | null>(0)
+
+  usePageMeta(service ? `${service.code}. ${service.title} | KS Electrical Nashik` : 'Service | KS Electrical Nashik', service?.shortDescription ?? '')
 
   if (!service) return <NotFoundPage />
 
@@ -22,10 +25,10 @@ export function ServiceDetailPage() {
       <section className="relative pt-28 pb-20 page-header-warm border-b border-[rgba(184,107,54,0.24)] overflow-hidden">
         <div className="absolute inset-0 hero-glow" aria-hidden="true" />
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <Breadcrumb items={[{ label: 'Services', to: '/services' }, { label: service.title }]} />
-          <span className="text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">Service</span>
+          <Breadcrumb items={[{ label: 'Our Services', to: '/services' }, { label: service.title }]} />
+          <span className="text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">Service Category {service.code}</span>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-mainText mt-4 max-w-3xl leading-tight">
-            {service.title}
+            {service.code}. {service.title}
           </h1>
           <p className="text-secondaryText text-base sm:text-lg mt-5 max-w-2xl leading-relaxed">
             {service.shortDescription}
@@ -136,7 +139,7 @@ export function ServiceDetailPage() {
                 <div className="flex flex-col gap-2">
                   {related.map((r) => (
                     <Link key={r.slug} to={`/services/${r.slug}`} className="text-sm text-secondaryText hover:text-roseGold transition-colors">
-                      {r.title} →
+                      {r.code}. {r.title} →
                     </Link>
                   ))}
                 </div>

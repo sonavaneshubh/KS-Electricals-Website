@@ -8,10 +8,13 @@ import { ServicesPage } from './pages/Services'
 import { ServiceDetailPage } from './pages/ServiceDetail'
 import { ProjectsPage } from './pages/Projects'
 import { ProjectDetailPage } from './pages/ProjectDetail'
-import { LiaisoningPage } from './pages/Liaisoning'
+import { ClientsPage } from './pages/Clients'
+import { GalleryPage } from './pages/Gallery'
+import { DocumentsPage } from './pages/Documents'
 import { ContactPage } from './pages/Contact'
 import { PrivacyPage } from './pages/Privacy'
 import { NotFoundPage } from './pages/NotFound'
+import { LanguageProvider } from './config/i18n'
 
 const router = createBrowserRouter([
   {
@@ -24,7 +27,9 @@ const router = createBrowserRouter([
       { path: 'services/:slug', element: <ServiceDetailPage /> },
       { path: 'projects', element: <ProjectsPage /> },
       { path: 'projects/:slug', element: <ProjectDetailPage /> },
-      { path: 'liaisoning', element: <LiaisoningPage /> },
+      { path: 'clients', element: <ClientsPage /> },
+      { path: 'gallery', element: <GalleryPage /> },
+      { path: 'documents', element: <DocumentsPage /> },
       { path: 'contact', element: <ContactPage /> },
       { path: 'privacy', element: <PrivacyPage /> },
       { path: '*', element: <NotFoundPage /> },
@@ -32,4 +37,8 @@ const router = createBrowserRouter([
   },
 ])
 
-createRoot(document.getElementById('root')!).render(<RouterProvider router={router} />)
+createRoot(document.getElementById('root')!).render(
+  <LanguageProvider>
+    <RouterProvider router={router} />
+  </LanguageProvider>
+)

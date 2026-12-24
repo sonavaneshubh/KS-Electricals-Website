@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Mail, Sparkles } from 'lucide-react'
+import { ArrowRight, Mail, Phone, Sparkles } from 'lucide-react'
 import { companyConfig, whatsappLink } from '../../config/company'
 import { WhatsAppIcon } from '../../ui/whatsapp-icon'
 
@@ -23,6 +23,9 @@ export function FinalCTA() {
           <Link to="/contact" className="btn-primary">
             Request a Quote <ArrowRight className="w-4 h-4" />
           </Link>
+          <a href={`tel:${companyConfig.phoneRaw}`} className="btn-outline btn-outline-light">
+            <Phone className="w-4 h-4 text-lightGold" /> Call {companyConfig.phone}
+          </a>
           <Link to="/contact" className="btn-outline btn-outline-light">
             <Mail className="w-4 h-4 text-lightGold" /> Contact Us
           </Link>

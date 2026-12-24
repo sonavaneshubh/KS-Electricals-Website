@@ -1,27 +1,28 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '../../lib/utils'
+import { companyConfig } from '../../config/company'
 
 const faqs = [
   {
     question: 'What services does KS Electrical provide?',
     answer:
-      'KS Electrical & Liaisoning Solution provides electrical engineering services (HT/LT works, installations, panel and transformer-related works, cable laying and maintenance), Solar EPC services, and HT/LT liaisoning coordination.',
+      'KS Electrical & Liaisoning Solution Nashik offers five service categories: A. Electrical Engineering, B. Solar EPC Solutions, C. Electrical Drawing & Approval, D. MSEDCL Liaisoning Services, and E. Industrial Electrical Services.',
   },
   {
     question: 'Does the company provide Solar EPC solutions?',
     answer:
-      'Yes. Our Solar EPC scope includes consultation, site feasibility, system design, engineering, procurement, installation, grid-connected systems, testing and commissioning, and operations & maintenance.',
+      'Yes. Scope includes residential, commercial and industrial rooftop solar, on-grid solar systems and net metering coordination.',
   },
   {
-    question: 'What is HT/LT liaisoning?',
+    question: 'What is MSEDCL liaisoning?',
     answer:
-      'HT/LT liaisoning is coordination and documentation assistance for High Tension and Low Tension electricity connections with the distribution utility, including new connections, load enhancement, CEI inspection coordination and metering/energisation support. Approvals and timelines are decided by the relevant authority.',
+      'MSEDCL liaisoning means process coordination and documentation assistance for new connections, solar net metering, meter testing, CT/PT testing, load extension, meter installation coordination and work completion reports. Approvals and timelines are decided by the relevant authority; we do not claim official partnership or authorisation.',
   },
   {
     question: 'How can I request a quotation?',
     answer:
-      'You can submit the enquiry form on our Contact page with your project details, or reach us by phone, email or WhatsApp. We will review your requirement and get in touch.',
+      `Use the Enquiry / Quotation form on our Contact page, call ${companyConfig.phone}, email ${companyConfig.email}, or send your requirements on WhatsApp. We will review your requirement and get in touch.`,
   },
   {
     question: 'Can I discuss my project before submitting an enquiry?',
@@ -31,7 +32,7 @@ const faqs = [
   {
     question: 'How can I contact the company?',
     answer:
-      'Use the Contact page, call us, send an email, or start a WhatsApp conversation. Contact details are listed on our Contact page and in the footer.',
+      `Call or WhatsApp ${companyConfig.phone}, email ${companyConfig.email}, or use the Contact page. We serve ${companyConfig.serviceArea}.`,
   },
 ]
 

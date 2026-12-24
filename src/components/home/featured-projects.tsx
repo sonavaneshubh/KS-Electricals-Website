@@ -51,7 +51,7 @@ export function FeaturedProjects() {
               Project Portfolio
             </h3>
             <p className="text-secondaryText text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-              Verified project details will be published here once approved by the client. We do not present fictional projects as completed client work.
+              Client-approved project photos, capacities and locations will be published here after permission. We do not present fictional projects as completed client work.
             </p>
             <Link to="/contact" className="btn-primary mt-7">
               Discuss Your Project <ArrowRight className="w-4 h-4" />

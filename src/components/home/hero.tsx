@@ -1,12 +1,11 @@
 import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { ArrowRight, ShieldCheck, Sun, Zap, Sparkles } from 'lucide-react'
+import { ShieldCheck, Sun, Zap, Sparkles } from 'lucide-react'
 import { companyConfig } from '../../config/company'
 
 const highlights = [
-  { icon: Zap, label: 'HT/LT Electrical Works' },
+  { icon: Zap, label: 'Electrical Engineering' },
   { icon: Sun, label: 'Solar EPC Solutions' },
-  { icon: ShieldCheck, label: 'Liaisoning Coordination' },
+  { icon: ShieldCheck, label: 'MSEDCL Liaisoning' },
 ]
 
 export function Hero() {
@@ -32,7 +31,7 @@ export function Hero() {
           >
             <Sparkles className="w-3.5 h-3.5 text-lightGold shrink-0" />
             <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-cream font-semibold leading-snug">
-              Electrical Engineering · Solar EPC · HT/LT Liaisoning
+              {companyConfig.name} · {companyConfig.serviceArea}
             </span>
           </motion.div>
 
@@ -42,8 +41,8 @@ export function Hero() {
             transition={{ duration: 0.75, delay: 0.1 }}
             className="font-display text-[2rem] leading-[1.14] sm:text-5xl lg:text-6xl xl:text-7xl sm:leading-[1.08] font-bold tracking-tight text-cream mt-5 sm:mt-6"
           >
-            POWERING PROGRESS THROUGH{' '}
-            <span className="text-lightGold">ELECTRICAL EXCELLENCE.</span>
+            {companyConfig.tagline}{' '}
+            <span className="text-lightGold">ELECTRICAL &amp; SOLAR ENGINEERING SOLUTIONS.</span>
           </motion.h1>
 
           <motion.p
@@ -52,22 +51,8 @@ export function Hero() {
             transition={{ duration: 0.75, delay: 0.25 }}
             className="mt-5 sm:mt-6 text-sm sm:text-lg text-cream/80 leading-relaxed max-w-2xl"
           >
-            {companyConfig.description}
+            {companyConfig.heroTagline}. {companyConfig.description}
           </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-7 sm:mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4"
-          >
-            <Link to="/contact" className="btn-primary">
-              Get a Quote <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link to="/services" className="btn-outline btn-outline-light">
-              Explore Our Services
-            </Link>
-          </motion.div>
 
           <motion.div
             initial={{ opacity: 0 }}

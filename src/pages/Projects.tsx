@@ -4,8 +4,10 @@ import { ArrowRight, FolderOpen, Search } from 'lucide-react'
 import { Breadcrumb } from '../components/common/Breadcrumb'
 import { projectsData, projectCategories } from '../config/projects'
 import { cn } from '../lib/utils'
+import { usePageMeta } from '../lib/seo'
 
 export function ProjectsPage() {
+  usePageMeta('Our Projects | KS Electrical & Liaisoning Solution Nashik', 'Client-approved electrical, solar EPC and liaisoning projects from KS Electrical & Liaisoning Solution Nashik. Project photos and details published with permission.')
   const [category, setCategory] = useState('All')
   const [query, setQuery] = useState('')
 
@@ -27,7 +29,7 @@ export function ProjectsPage() {
       <section className="relative pt-28 pb-20 page-header-warm border-b border-[rgba(184,107,54,0.24)] overflow-hidden">
         <div className="absolute inset-0 hero-glow" aria-hidden="true" />
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <Breadcrumb items={[{ label: 'Projects' }]} />
+          <Breadcrumb items={[{ label: 'Our Projects' }]} />
           <span className="text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">Portfolio</span>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-mainText mt-4 leading-tight">
             Project Portfolio

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowRight, ChevronDown, ClipboardList, Factory, FileText, Mail, Menu, Phone, Sun, X, Zap } from 'lucide-react'
@@ -30,17 +30,30 @@ export function Navigation() {
   const { pathname } = useLocation()
   const { language, setLanguage, t } = useLanguage()
   const [scrolled, setScrolled] = useState(() => window.scrollY > 24)
+  const [headerVisible, setHeaderVisible] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const previousScrollY = useRef(window.scrollY)
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 })
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => {
+      const currentScrollY = window.scrollY
+      const scrollDelta = currentScrollY - previousScrollY.current
+
+      setScrolled(currentScrollY > 24)
+      if (mobileOpen || currentScrollY <= 24 || scrollDelta < 0) {
+        setHeaderVisible(true)
+      } else if (scrollDelta > 0 && currentScrollY > 80) {
+        setHeaderVisible(false)
+      }
+      previousScrollY.current = currentScrollY
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [mobileOpen])
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -66,17 +79,16 @@ export function Navigation() {
           if ((e.target as HTMLElement).closest('a')) setServicesOpen(false)
         }}
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b',
+          'fixed top-2.5 left-3 right-3 z-50 overflow-hidden rounded-full border shadow-[0_8px_28px_-12px_rgba(28,43,58,0.45)] transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out lg:top-0 lg:left-0 lg:right-0 lg:overflow-visible lg:rounded-none lg:border-x-0 lg:border-t-0 lg:shadow-none lg:duration-500',
+          headerVisible || mobileOpen ? 'translate-y-0 opacity-100' : '-translate-y-[150%] pointer-events-none opacity-0',
           scrolled || mobileOpen
             ? 'bg-card/95 backdrop-blur-xl border-roseGold/25 shadow-[0_12px_40px_-24px_rgba(28,43,58,0.5)]'
             : 'bg-card/75 backdrop-blur-md border-roseGold/15'
         )}
       >
-        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-roseGold via-lightGold to-accentTeal" aria-hidden="true" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] lg:h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-20 flex items-center justify-between gap-2 sm:gap-4">
           <Link to="/" aria-label={companyConfig.name} className="shrink-0">
-            <BrandLogo imageClassName="h-14 sm:h-16 lg:h-[72px]" />
+            <BrandLogo imageClassName="h-[44px] sm:h-[52px] lg:h-[72px]" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
@@ -178,22 +190,22 @@ export function Navigation() {
             </Link>
           </div>
 
-          <div className="lg:hidden flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="lg:hidden flex items-center gap-1.5 shrink-0">
             <a
               href={`tel:${companyConfig.phoneRaw}`}
               aria-label={`Call ${companyConfig.phone}`}
               title={`Call ${companyConfig.phone}`}
-              className="p-2 rounded-lg border border-roseGold/25 bg-[#E7D8C5]/70 text-roseGold hover:text-white hover:bg-roseGold transition-all duration-300"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#1C2B3A] hover:bg-[#E7D8C5] transition-colors"
             >
-              <Phone className="w-5 h-5" />
+              <Phone className="w-[18px] h-[18px]" />
             </a>
             <button
               type="button"
-              className="p-2 rounded-lg border border-roseGold/25 bg-[#E7D8C5]/70 text-mainText hover:text-roseGold hover:bg-[#E7D8C5] transition-all duration-300"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileOpen}
-          >
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#1C2B3A] hover:bg-[#E7D8C5] transition-colors"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+            >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>

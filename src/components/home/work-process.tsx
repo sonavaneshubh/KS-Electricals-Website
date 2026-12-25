@@ -11,8 +11,8 @@ export function WorkProcess() {
   return (
     <section className="py-14 sm:py-20 lg:py-28 bg-background">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-14">
-          <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span className="inline-flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">
             <span className="w-6 h-0.5 bg-roseGold rounded-full" /> How We Work
           </span>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-mainText mt-4">
@@ -23,18 +23,18 @@ export function WorkProcess() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 relative">
           <div className="hidden lg:block absolute top-14 left-[12%] right-[12%] h-px bg-gradient-to-r from-roseGold/10 via-roseGold/50 to-roseGold/10" aria-hidden="true" />
           {steps.map((step, i) => (
-            <div key={step.title} className="relative flex flex-col items-center text-center p-5 sm:p-7 rounded-lg bg-card border border-[rgba(184,107,54,0.18)] card-hover">
-              <span className="absolute top-4 left-4 text-xs font-bold text-roseGold tracking-widest">
+            <div key={step.title} className="relative flex flex-col items-center text-center p-6 sm:p-7 rounded-lg bg-card border border-[rgba(184,107,54,0.18)] card-hover">
+              <span className="absolute top-4 left-1/2 -translate-x-1/2 text-xs font-bold text-roseGold tracking-widest">
                 0{i + 1}
               </span>
-              <div className={`w-14 h-14 rounded-full ${step.tint} border border-roseGold/30 flex items-center justify-center mb-5 relative z-10 text-roseGold`}>
+              <div className={`w-14 h-14 rounded-full ${step.tint} border border-roseGold/30 flex items-center justify-center mt-3 mb-5 relative z-10 text-roseGold`}>
                 <step.icon className="w-6 h-6" strokeWidth={1.6} />
               </div>
               <h3 className="font-display text-xl font-bold text-mainText mb-2.5">{step.title}</h3>
-              <p className="text-sm text-secondaryText leading-relaxed">{step.text}</p>
+              <p className="text-sm text-secondaryText leading-relaxed max-w-xs">{step.text}</p>
             </div>
           ))}
         </div>

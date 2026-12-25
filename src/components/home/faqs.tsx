@@ -42,8 +42,8 @@ export function FAQs() {
   return (
     <section className="py-14 sm:py-20 lg:py-28 bg-background-secondary">
       <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 sm:mb-12">
-          <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">
+        <div className="text-center mb-10 sm:mb-12">
+          <span className="inline-flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">
             <span className="w-6 h-0.5 bg-roseGold rounded-full" /> FAQ
           </span>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-mainText mt-4">
@@ -51,7 +51,7 @@ export function FAQs() {
           </h2>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           {faqs.map((faq, i) => (
             <div
               key={faq.question}
@@ -59,11 +59,11 @@ export function FAQs() {
             >
               <button
                 type="button"
-                className="w-full flex items-center justify-between gap-4 text-left px-4 sm:px-6 py-3.5 sm:py-4 text-mainText font-semibold text-sm sm:text-base hover:text-roseGold transition-colors"
+                className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 text-mainText font-semibold text-sm sm:text-base hover:text-roseGold transition-colors"
                 onClick={() => setOpen(open === i ? null : i)}
                 aria-expanded={open === i}
               >
-                {faq.question}
+                <span className="text-center flex-1">{faq.question}</span>
                 <ChevronDown
                   className={cn('w-4 h-4 shrink-0 text-roseGold transition-transform duration-300', open === i && 'rotate-180')}
                 />
@@ -75,7 +75,7 @@ export function FAQs() {
                 )}
               >
                 <div className="overflow-hidden">
-                  <p className="px-4 sm:px-6 pb-4 sm:pb-5 text-sm text-secondaryText leading-relaxed">
+                  <p className="px-5 sm:px-6 pb-5 text-sm text-secondaryText leading-relaxed text-center">
                     {faq.answer}
                   </p>
                 </div>

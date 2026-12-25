@@ -35,7 +35,7 @@ export function CompanyIntro() {
           <div className="relative w-full max-w-xl mx-auto">
             <div
               className="rounded-2xl overflow-hidden border border-[rgba(184,107,54,0.28)] shadow-xl shadow-[#15273B]/10 aspect-[4/3] bg-cover bg-center"
-              style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80)' }}
+              style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=70)' }}
               role="img"
               aria-label="Industrial electrical engineering work"
             />

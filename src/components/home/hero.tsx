@@ -49,7 +49,7 @@ export function Hero() {
     <section className="relative min-h-[100svh] lg:min-h-screen flex items-center overflow-hidden bg-deep pt-[calc(4.75rem+env(safe-area-inset-top))] sm:pt-24 lg:pt-20 pb-4 sm:pb-10 lg:pb-8">
       <div
         className="absolute inset-0 bg-cover bg-[center_62%] scale-105 sm:bg-center"
-        style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=80)' }}
+        style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=70)' }}
         aria-hidden="true"
       />
       <div className="absolute inset-0 bg-[#1C2B3A]/65 sm:bg-gradient-to-r sm:from-[#1C2B3A]/95 sm:via-[#1C2B3A]/80 sm:to-[#1C2B3A]/40" aria-hidden="true" />

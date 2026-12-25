@@ -95,7 +95,7 @@ export function ClientsPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               {clientsData.logos.map((logo) => (
                 <div key={logo.name} className="p-6 rounded-sm bg-card border border-[rgba(184,107,54,0.2)] flex items-center justify-center min-h-[120px]">
-                  <img src={logo.src} alt={logo.name} className="max-h-16 max-w-full object-contain" />
+                  <img src={logo.src} alt={logo.name} loading="lazy" decoding="async" className="max-h-16 max-w-full object-contain" />
                 </div>
               ))}
             </div>

@@ -90,7 +90,7 @@ export function GalleryPage() {
                         onClick={() => setLightbox(item)}
                         className="group aspect-[4/3] rounded-sm overflow-hidden bg-card border border-[rgba(184,107,54,0.2)] hover:border-roseGold/50 transition-colors"
                       >
-                        <img src={item.src} alt={item.caption} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <img src={item.src} alt={item.caption} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       </button>
                     ))}
                   </div>
